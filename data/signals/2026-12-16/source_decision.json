@@ -1,0 +1,35 @@
+{
+  "target_date": "2026-12-16",
+  "previous_trading_day": "2026-12-15",
+  "trading_calendar_source": "WEEKDAY_FALLBACK_NOT_HOLIDAY_AWARE",
+  "checked_sources": [
+    {
+      "kind": "close",
+      "url": "https://olenara.com/2026-12-15.html",
+      "fetched_at": "2026-12-16T12:27:49.260846+00:00",
+      "http_status": 200,
+      "fetch_error": null,
+      "available": true,
+      "sha256": "3561b9207bce8dcd2caf3d13fd08fcaaf22625636b1378b61d84d674b4dca9c5"
+    },
+    {
+      "kind": "morning",
+      "url": "https://olenara.com/morning-2026-12-16.html",
+      "fetched_at": "2026-12-16T12:27:49.314019+00:00",
+      "http_status": 200,
+      "fetch_error": null,
+      "available": true,
+      "sha256": "9e6e018414c76b966f7dd793cb3eed3d54f18088c59d0b2c34809ae8f87f54e6"
+    }
+  ],
+  "selected_source": null,
+  "selected_url": null,
+  "status": "NO_VALID_STRATEGY",
+  "selection_reason": "收盘复盘与目标日盘前早报均未能解析出有效、可识别的策略候选；严格空仓，不使用隐式种子数据。",
+  "close_parse_note": "原文未明确说明达标后按开盘价买入，执行规则不支持",
+  "morning_parse_note": "原文未明确说明达标后按开盘价买入，执行规则不支持",
+  "candidate_codes": [],
+  "selected_candidates": [],
+  "rejected_candidates": [],
+  "decided_at": "2026-12-16T12:27:49.444410+00:00"
+}

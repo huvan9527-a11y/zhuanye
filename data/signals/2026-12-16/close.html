@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年12月15日 A股收盘复盘与12月16日操作指引：跌停 42 只，高位清算日</title>
+<script src="echarts.min.js"></script>
+<script>window.echarts || document.write('<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"><\/script>');</script>
+<style>
+:root{--ink:#0F1319;--muted:#5F6875;--gray:#8b919a;--line:#E7EBF1;--bg:#f6f7f9;
+--up:#d92b2b;--down:#1a9c5b;--blue:#2a5db0;--purple:#7a4fd0;--warn:#c8841a;--teal:#0e8a8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;
+font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased}
+.page-wrap{max-width:1080px;margin:0 auto;padding:26px 20px 70px}
+header{background:#fff;color:var(--ink);border:1px solid var(--line);
+border-top:3px solid var(--up);border-radius:14px;padding:26px 30px;margin-bottom:22px}
+.kicker{font-size:12px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:10px}
+header h1{font-size:27px;line-height:1.4;margin:0 0 10px;font-weight:700;letter-spacing:-.3px;color:var(--ink)}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:12px;padding:3px 10px;border-radius:20px;background:#fdecec;color:#b02020;border:1px solid #f5c9c9}
+section.sec{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 28px;margin-bottom:18px}
+h2{font-size:20px;margin:0 0 6px;font-weight:700;letter-spacing:-.2px}
+h2 .n{color:var(--gray);font-weight:500;margin-right:8px;font-variant-numeric:tabular-nums}
+.h2sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+h3{font-size:16px;margin:22px 0 8px;font-weight:700}
+p{margin:0 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:4px 0 20px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .k{font-size:12px;color:var(--muted);margin-bottom:6px}
+.kpi .v{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.kpi .s{font-size:12px;color:var(--gray);margin-top:4px}
+.kpi .v.up{color:#d92b2b!important}
+.kpi .v.dn{color:#1a9c5b!important}
+.up{color:#d92b2b!important}
+.down{color:#1a9c5b!important}
+.verdict{border-left:3px solid var(--up);background:#fdf7f7;padding:14px 18px;border-radius:0 10px 10px 0;margin:0 0 14px}
+.verdict b{color:#b02020}
+.note{background:#f4f7fb;border:1px solid #dbe4f0;border-radius:10px;padding:13px 16px;font-size:13.5px;color:#2b3a4d;margin:14px 0}
+.warn{background:#fdf8ef;border:1px solid #f0dfc0;border-radius:10px;padding:13px 16px;font-size:13.5px;color:#6b4a12;margin:14px 0}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0 4px;min-width:560px}
+th{background:#f2f4f7;color:var(--muted);font-weight:600;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid #eef0f3;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.chart{width:100%;height:330px}
+.chartbox{border:1px solid var(--line);border-radius:12px;padding:8px 6px 4px;margin:14px 0 8px;background:#fff}
+.cap{font-size:12.5px;color:var(--gray);margin:2px 0 16px;text-align:center}
+.pill{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:10px;border:1px solid var(--line);color:var(--muted);background:#fafbfc;white-space:nowrap}
+table.wide td:last-child,table.wide th:last-child{min-width:230px}
+table.judge td:nth-child(4),table.judge th:nth-child(4){white-space:nowrap;min-width:78px}
+.pill.a{background:#fdecec;color:#b02020;border-color:#f5c9c9}
+.pill.b{background:#f0ecfb;color:#5a35a8;border-color:#ddd2f5}
+.pill.c{background:#eef6f6;color:#0b6b6b;border-color:#cfe8e8}
+.pill.ok{background:#eaf7f0;color:#12693f;border-color:#c6e7d5}
+.pill.bad{background:#fdecec;color:#b02020;border-color:#f5c9c9}
+.pill.mid{background:#fdf8ef;color:#8a6410;border-color:#f0dfc0}
+ol,ul{margin:0 0 12px;padding-left:22px}
+li{margin-bottom:7px}
+.foot{color:var(--muted);font-size:12.5px;line-height:1.8;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+.disc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 26px;color:#5c6672;font-size:12.5px;line-height:1.9}
+@media(max-width:640px){
+.page-wrap{padding:14px 12px 50px}header{padding:20px 18px}header h1{font-size:20px}
+section.sec{padding:18px 16px}h2{font-size:17px}.chart{height:280px}
+table{font-size:12px;min-width:0!important}th,td{padding:7px 6px}
+table.wide td:last-child,table.wide th:last-child{min-width:0!important}
+.tw{max-width:100%}
+.kpis{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+<!--site-skin--><style>
+:root{
+ /* —— 品牌与强调（JLC 主按钮红）—— */
+ --red:#E42313;--red-d:#8B150C;--red-l:#FEF2F2;--red-b:#FBD5D5;
+ /* —— 涨跌（A股惯例：红涨绿跌）—— 红绿只留给涨跌 —— */
+ --up:#D92B2B;--down:#0E9F6E;
+ /* —— 中性阶（cool slate，2026-10-22 换掉 zinc：zinc 偏绿，与红绿涨跌色打架显脏）——
+    全部收敛到同一色相族（hue≈220），避免十几种灰各自偏色造成「蒙了一层灰」。 */
+ --ink:#0F1319;--ink2:#333A45;--sub:#5F6875;--faint:#98A1AF;
+ --line:#E7EBF1;--line2:#D6DCE5;--soft:#F6F8FB;
+ --bg:#FFFFFF;--bg2:#F5F7FA;
+ /* —— 字体（2026-10-22 重做）——
+    ★ 旧的 --serif 在本机回落到 "Source Han Serif SC"（本机只装了 Heavy 那一个字重），
+      400 正文被渲染成粗宋，全站又黑又糊，是「字体丑」的根因。
+      现改为全站统一无衬线，中文优先 HarmonyOS Sans SC / Noto Sans SC（本机均有），
+      西文与数字优先 Segoe UI 的 tabular 数字，保证表格竖排对齐。 */
+ --sans:"HarmonyOS Sans SC","Noto Sans SC","PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+ --num:"Segoe UI","HarmonyOS Sans SC","Noto Sans SC",sans-serif;
+ --serif:"Noto Serif SC","Songti SC",Georgia,serif;
+ /* —— 柔和阴影：比 JLC 原版轻一档，避免白卡在白底上出现脏边 —— */
+ --sh:0 1px 2px rgba(15,23,42,.05),0 6px 20px rgba(15,23,42,.06);
+ --sh-s:0 1px 2px rgba(15,23,42,.04);
+ --wrap:1200px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+ font-size:16px;line-height:1.72;letter-spacing:.012em;
+ -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+ text-rendering:optimizeLegibility;font-feature-settings:"kern" 1}
+a{color:var(--red);text-decoration:none;transition:color .15s}
+a:hover{color:var(--red-d);text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
+::selection{background:var(--red-l);color:var(--red-d)}
+
+/* ---- 标题层级（JLC 的字号/字重/字距；中文负字距收窄到 -0.4px，否则汉字会贴在一起）---- */
+h1{font-size:37px;font-weight:700;letter-spacing:-.4px;line-height:1.28;margin:0}
+h2{font-size:27px;font-weight:700;letter-spacing:-.4px;line-height:1.35;margin:0;
+ border-left:0;padding-left:0}
+h3{font-size:20px;font-weight:600;letter-spacing:-.2px;line-height:1.45;margin:0}
+h4{font-size:17px;font-weight:600;letter-spacing:0;line-height:1.5;margin:0}
+
+nav.top{background:rgba(255,255,255,.93);-webkit-backdrop-filter:saturate(180%) blur(8px);
+ backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--line);
+ position:sticky;top:0;z-index:50}
+nav.top .wrap{max-width:var(--wrap);margin:0 auto;padding:18px 24px;
+ display:flex;align-items:center;gap:22px}
+nav.top .brand{display:inline-flex;align-items:center;gap:11px;flex:none;
+ color:var(--red);font-weight:700;letter-spacing:-.2px;font-size:17px}
+nav.top .brand img{width:36px;height:36px;display:block;border-radius:9px;background:#fff;border:1px solid var(--line)}
+nav.top .brand .b-text{color:var(--red)}
+nav.top .nlinks{margin-left:auto;display:flex;align-items:center;gap:24px;min-width:0}
+nav.top .nlinks a{position:relative;color:var(--ink);font-size:14px;font-weight:500;
+ padding:4px 0;white-space:nowrap}
+nav.top .nlinks a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;
+ background:var(--red);transform:scaleX(0);transform-origin:center;
+ transition:transform .3s ease-in-out}
+nav.top .nlinks a:hover{color:var(--red);text-decoration:none}
+nav.top .nlinks a:hover::after{transform:scaleX(1)}
+nav.top .nlinks a.on{color:var(--red);font-weight:600}
+nav.top .nlinks a.on::after{transform:scaleX(1)}
+nav.top .sp{color:var(--faint);font-size:12.5px;white-space:nowrap;flex:none}
+@media(max-width:1150px){
+ nav.top .sp{display:none}
+ nav.top .nlinks{gap:18px}
+ nav.top .nlinks a{font-size:13.5px}
+}
+@media(max-width:900px){
+ nav.top .wrap{padding:10px 14px;gap:8px;flex-wrap:wrap}
+ nav.top .brand{font-size:15px}
+ nav.top .brand img{width:28px;height:28px;border-radius:7px}
+ /* 窄屏：11 个频道横向滚动时，后半段（各方观点 / 明天跟谁）完全落在视口外，
+    用户会以为频道被删了（2026-10-20 实际发生）。改为整行铺满 + 自动换行，
+    保证每个入口都在首屏可见，不再依赖横向滑动。 */
+ nav.top .nlinks{margin-left:0;flex:1 1 100%;overflow:visible;flex-wrap:wrap;
+  gap:2px 12px;-webkit-overflow-scrolling:auto;scrollbar-width:none}
+ nav.top .nlinks a{font-size:12.5px;padding:2px 0}
+ nav.top .nlinks::-webkit-scrollbar{display:none}
+}
+
+/* ---- 页面底色：浅冷灰画布 + 纯白卡片（2026-10-22）----
+   旧版把 html/body 强刷纯白，卡片与页面同色、只剩 1px 灰边框做分隔，
+   在 1280px 宽屏上看就是「一整片灰白糊在一起」= 用户说的「颜色脏」。
+   现在恢复浅灰画布，卡片用白底 + 极轻投影，层次靠明度差而不是边框。 */
+html{background:var(--bg2) !important}
+body{background:var(--bg2) !important;color:var(--ink2);font-family:var(--sans);
+ font-size:15.5px;line-height:1.78;letter-spacing:.012em;
+ -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+/* ---- 页头：白底 + 顶部品牌细线 + 发丝线收口（浅底深字，不用深色块）---- */
+header,header.top,.hd,.hero{background:#fff;background-image:none;color:var(--ink);
+ border:0;border-top:3px solid var(--up);border-bottom:1px solid var(--line);
+ border-radius:0;box-shadow:none;padding:30px 0 26px;margin:0 0 24px}
+header h1,header.top h1,.hd h1,.hero h1,h1{font-size:30px;font-weight:700;
+ letter-spacing:-.3px;line-height:1.32;color:var(--ink)}
+header .sub,header .sub2,.hero .sub,.hd .sub,.tagline{color:var(--sub);opacity:1;font-size:13.5px}
+.tagline,header .tags .tag{background:var(--soft);border:0;color:var(--ink2)}
+
+/* ---- 区块标题：去掉左侧色条，统一字号字重 ----
+   ★ 必须用 `h2,h2` 这种「重复自身选择器」的写法把权重抬到 (0,0,0,2)，
+     否则压不过各页自带的 `section h2{...border-left:4px solid var(--accent)}`
+     —— 那是 (0,0,1,2)，同权重时后写的胜出，但我们排在 <head> 末尾所以本该胜出，
+     唯独权重更低时必输。2026-09-28 实测 9/22 复盘页 7 个 section 标题就是栽在这。 */
+h2,h2,h2{padding-left:0;border-left:0;font-size:21px;font-weight:700;
+ letter-spacing:-.2px;color:var(--ink)}
+/* 部分页把区块标题写成 `.sec h2{...border-left}`（权重 0,0,1,1），比上面的 h2,h2,h2 高一级，
+   单靠 h2 压不住 → 这里补同权重选择器。2026-10-22 巡检抓到 morning-2026-10-20.html 就是这种。 */
+.sec h2,.sec>h2,.sec>h2>span{padding-left:0;border-left:0}
+h3,h3{font-weight:600;letter-spacing:0}
+h4,h4{font-weight:600}
+/* ★ 2026-10-22：删掉旧的 `p{font-family:var(--serif)}`。
+   本机 --serif 只有思源宋 Heavy 一个字重，400 正文被渲染成粗宋，
+   全页又黑又糊 —— 这是「字体丑」的真正来源。正文一律无衬线。 */
+p{font-family:var(--sans);font-size:15.5px;line-height:1.78}
+li{font-family:var(--sans)}
+
+/* ---- 数字：等宽表格数字，表格竖排才对得齐 ---- */
+.num,.kpi .v,.stat .v,.kpis .v{font-family:var(--num);
+ font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+/* ---- 语义提示块：把灰底/粉底的「脏块」提亮成近白，靠左侧细条区分语义 ---- */
+.note{background:#F8FAFC;border:1px solid var(--line);color:var(--sub);border-radius:10px}
+.warn{background:#FFFDF6;border:1px solid #F1E4C9;color:#7A5310;border-radius:10px}
+.danger{background:#FFF9F9;border:1px solid #F5DCDC;color:#8F2626;border-radius:10px}
+.ok{background:#F7FCF9;border:1px solid #D6EBDD;color:#116B42;border-radius:10px}
+/* ★ 结论块：各页写法是 `.hero .verdict`（权重 0,0,2,0），皮肤里必须用同权重或更高才压得住，
+   否则粉底 #fdf6f6 会留下来 —— 那正是「颜色脏」的主要来源之一。 */
+.verdict,.concl,.summary,.hero .verdict,.hd .verdict,.sec .verdict{
+ background:#FCFDFE;border-left:3px solid var(--up);border-radius:0 10px 10px 0;
+ padding:16px 18px}
+/* 频道首页（涨停/研究/日报/观点）的 .tag 是 div，默认 display:block 会把粉底拉成一整条长条，
+   看起来像一条脏色带。强制收成胶囊。 */
+.hero>.tag,.hd>.tag,.hero>div.tag{display:inline-block;width:auto;border-radius:20px;
+ padding:3px 11px;font-size:12.5px;font-weight:600;background:#FDEDED;color:#B32424}
+/* 结论块里的强调文字改用近黑加粗，不再整段刷红 ——
+   满屏红字既和「涨=红」的语义打架，也是页面显脏的原因（2026-10-22）。 */
+.hero .verdict b,.verdict b,.concl b{color:var(--ink);font-weight:700}
+
+/* ---- section 卡片：白底 + 发丝线 + 极轻投影，与画布拉开层次 ---- */
+section{background:#fff;border-color:var(--line);box-shadow:none}
+section h2{border-left:0;padding-left:0;font-size:21px;font-weight:700;letter-spacing:-.2px}
+
+/* ---- 卡片 / 表格外壳 ----
+   .chartbox 各页写法不一（9/22 是无边框的纯尺寸盒，9/24 是带边框的卡），
+   所以只归一化圆角，不强行加边框/内边距 —— 加了会把 9/22 的定高图表盒撑变形。 */
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-s)}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-s)}
+.chartbox{border-radius:12px}
+
+/* ---- 表格：表头浅底细线，行分隔降到最轻 ---- */
+th{background:#FAFBFD;color:var(--sub);font-weight:600;border-bottom:1px solid var(--line);
+ font-size:13.5px;letter-spacing:.02em}
+td{border-bottom:1px solid #F1F4F8;color:var(--ink2)}
+tbody tr:nth-child(even){background:#FBFCFE}
+tbody tr:hover{background:var(--soft)}
+
+/* ---- 标签胶囊：降饱和，避免一堆彩色小方块把版面弄花 ---- */
+.hero .tag,.hd .tag,.tag-pill{background:#FDEDED;color:#B32424}
+.chip{border-radius:6px;font-weight:600}
+.chip-r{background:#FDEDED;color:#B32424}
+.chip-g{background:#EAF7F0;color:#12784A}
+.chip-y{background:#FDF6E8;color:#96620A}
+.chip-b{background:#EEF3FD;color:#2F5FB3}
+.chip-n{background:#F3F5F8;color:#5A6472}
+
+/* ---- 数据源 / 免责 / 页脚 ---- */
+.src{color:var(--faint)}
+.srcbox,.disc,.foot{background:var(--soft);border:1px solid var(--line);
+ border-radius:10px;color:var(--sub)}
+footer{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);
+ color:var(--faint);font-size:12.5px;background:transparent;text-align:left}
+
+/* ---- 页内按钮统一胶囊形 ----
+   各报告页/模板页里的「下载 PDF / Markdown / 返回首页」按钮写法不一：
+   有的是 <a class="btn solid">，有的是 <a class="btn">，还有的裸写内联样式。
+   这里统一成与站点模板一致的胶囊形（radius 50px），主按钮取品牌红实心。
+   ★ 只覆盖圆角/内边距/字号与主按钮配色，不动布局宽度，避免把工具栏挤变形。 */
+.btn,.btns a,.btns button,.tools a,.tools button,header .btns a,header .btns button{
+ border-radius:50px;padding:10px 22px;font-size:14px;font-weight:500;display:inline-block;
+ transition:background .2s,border-color .2s,color .2s,box-shadow .2s}
+.btn.solid,.btns a.solid,.btns a.primary,.btns a:first-child,
+.tools a.solid,.tools a:first-child{background:var(--red);color:#fff;border-color:var(--red);font-weight:600}
+.btn.solid:hover,.btns a.solid:hover,.btns a:first-child:hover{background:var(--red-d);
+ border-color:var(--red-d);color:#fff;text-decoration:none;box-shadow:var(--sh)}
+.btn:not(.solid),.btns a:not(.solid):not(:first-child),.tools a:not(.solid){
+ border:1px solid var(--line2);background:#fff;color:var(--ink)}
+.btn:not(.solid):hover,.btns a:not(.solid):not(:first-child):hover,.tools a:not(.solid):hover{
+ background:var(--soft);border-color:var(--ink);color:var(--ink);text-decoration:none}
+
+/* 窄屏：这些报告页的数据表列多（实测 9/23 表宽 618px、9/24 表宽 539px、龙头思路 542px），
+   原本直接把整页撑出横向滚动。改成表格自己横向滚动，页面宽度不再被撑破。
+   注：display:block 会让表格按内容宽收缩（窄表不再铺满）——移动端这正是想要的效果。 */
+@media(max-width:820px){
+ header h1,header.top h1,.hd h1,.hero h1,h1{font-size:23px}
+ h2{font-size:18px}
+ table{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ /* 9/24 早报页的 KPI 网格写死 repeat(4,1fr) 且该页没有任何媒体查询，
+    `1fr` 的最小内容宽在窄屏下把网格撑出 16px。其中一处还带内联
+    style="grid-template-columns:repeat(4,1fr)" —— 内联样式压过样式表，
+    只能上 !important 才能在窄屏接管。 */
+ .kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr)) !important}
+}
+@media(max-width:640px){
+ header,.hd,.hero{padding:18px 0 16px;margin-bottom:20px}
+ .card{border-radius:8px}
+}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><a class="brand" href="index.html" title="返回首页"><img src="logo-icon.png" alt="明阳量化"><span class="b-text">明阳量化</span></a><div class="nlinks"><a href="index.html">首页</a><a href="daily.html" class="on">日报</a><a href="limitup.html">涨停</a><a href="lhb.html">龙虎榜</a><a href="research.html">研究</a><a href="guandian.html">观点</a></div></div></nav>
+<div class="page-wrap">
+<header>
+  <div class="kicker">A 股收盘复盘 · 2026-12-15</div>
+  <h1>跌停 42 只 —— 12/4 以来第一次跌停多于涨停</h1>
+  <p class="sub">上证低开 −0.47%、收 3627.56 −0.14%（收在区间 45%）；深成 +0.21%、创业板 +0.28%、科创50 +0.80%（从 −1.20% 拉起），而上证50 −0.63%、收在区间 2%。全市场 3261 家下跌、中位 −0.37%；涨停 41 / 跌停 42 / 炸板 28，炸板率 40.6%，一进二 14.3%，高度从 6 板降到 3 板。成交 1.3605 万亿，比昨天缩 1385 亿（−9.2%）。</p>
+  <div class="tags"><span class="tag">跌停 42</span><span class="tag">涨停 41</span><span class="tag">一进二 14.3%</span><span class="tag">中位 −0.37%</span><span class="tag">缩 1385 亿</span><span class="tag">断档第五天</span></div>
+</header>
+
+<section class="sec">
+<h2><span class="n">01</span>一句话：退潮确认 —— 跌停 42 只，12/4 以来第一次跌停多于涨停</h2>
+<p class="h2sub">先给判断，再给论证。</p>
+<div class="verdict">
+<b>12/15 是退潮确认日，不是修复日。</b>三条证据：<br>
+① 跌停 42 只 vs 涨停 41 只 —— <b>12/4 以来第一次跌停多于涨停</b>；非 ST 跌停从 12/14 的 6 只跳到 <b>31 只</b>，ST 只占 11 只，这不是「面值退市股」凑数，是真实亏损面扩散；<br>
+② 12/14 涨停的 51 只，剔掉今天又封板的 6 只后，中位 <b>−1.02%</b>、开盘买入 <b>−3.45%</b>、胜率 <b>20.0%</b>；2 板层剔封板 <b>−5.84%</b>、胜率 20%，3 板及以上开买 <b>−7.02%</b>、胜率 <b>0%</b> —— 高位层全线被杀；<br>
+③ 成交 1.3605 万亿，比昨天<b>缩 1385 亿（−9.2%）</b>；涨停从 51 掉到 41，高度从 6 板（西安饮食）→ 4 板（华新精科）→ 3 板（大连热电），<b>三天连降</b>。
+</div>
+<p>但指数没有崩：科创50 <b class="up">+0.80%</b>（低开 −1.20%、最低 −1.22%，收在区间 70%）、创业板 <b class="up">+0.28%</b>、深成 <b class="up">+0.21%</b>，而上证50 <b class="down">−0.63%</b>、收在区间 2%。这是<b>「高位清算 + 低位换血」</b>：钱没有离场，从老主线（算力/DeepSeek、量子/密码、消费、电力）搬到新低位 —— 机器人/零部件 14 只首板、半导体/芯片 7 只、燃气/能源 4 只、固态电池 3 只。</p>
+<p>但别把「换血」当「接力」：<b>断档第五天</b>（今日 35 只首板里，昨日涨停股 0 只、昨日跌停股 0 只、仅 1 只昨炸板），一进二 <b>14.3%</b>。新低位也只是一日游 —— 资金在做「今天的首板」，没人做「昨天的首板」。所以明天（12/16）的仓位不该压高度，只该压「今天封板质量最好、明天低开还能站上前收」的低位首板。</p>
+<div class="kpis">
+<div class="kpi"><div class="k">涨停 / 跌停</div><div class="v">41 / 42</div><div class="s">12/4 以来首次跌停多于涨停</div></div><div class="kpi"><div class="k">全市场中位</div><div class="v dn">−0.37%</div><div class="s">下跌 3261 家、占 58.5%</div></div><div class="kpi"><div class="k">炸板率</div><div class="v">40.6%</div><div class="s">28 只炸 / 41 只封，封板率 59.4%</div></div><div class="kpi"><div class="k">一进二</div><div class="v">14.3%</div><div class="s">5/35，连续第五天断档</div></div><div class="kpi"><div class="k">成交额</div><div class="v">1.3605 万亿</div><div class="s">较昨日缩 1385 亿（−9.2%）</div></div><div class="kpi"><div class="k">跌停非 ST</div><div class="v">31 只</div><div class="s">12/14 仅 6 只，扩大 5 倍</div></div>
+</div>
+</section>
+
+<section class="sec">
+<h2><span class="n">02</span>昨日指引回看：5 只池 4 只被规则挡掉，唯一有效的华新精科 +8.22%</h2>
+<p class="h2sub">12/15 早报给出的三档预案、A/B 池与回避栏，逐条对照今天的实测。</p>
+<div class="tw"><table class="judge">
+<tr><th>标的</th><th>池</th><th>12/15 早报规则</th><th>判定</th><th>今日实测</th></tr>
+<tr><td>劲旅环境<br><span class="pill">001230</span></td><td><span class="pill a">A</span></td><td>低开不破 16.21，或高开 ≤17.34 且站上分时均价 5 分钟 → 买；跌破 16.21 撤单</td><td><span class="pill ok">对</span></td><td>开 16.24（+0.19%）触发，随后低 14.59 <b>跌破前收 16.21</b> → 撤单；收 14.59 <b class="down">−9.99% 跌停</b>。不撤单就是开买 −10.16%</td></tr>
+<tr><td>华电辽能<br><span class="pill">600396</span></td><td><span class="pill a">A</span></td><td>≤10.84（+7%）且不跌破 10.13 → 买</td><td><span class="pill ok">对</span></td><td>开 11.14（+9.97%）&gt; 10.84 <b>未触发</b>；收 10.06 <b class="down">−0.69%</b>，开买 −9.69% —— 上限挡掉</td></tr>
+<tr><td>华新精科<br><span class="pill">603370</span></td><td><span class="pill a">A</span></td><td>≤34.91（+5%）且站上分时均价 5 分钟 → 买；跌破 33.25 撤单</td><td><span class="pill ok">对</span></td><td>开 33.80（+1.65%）≤34.91，低 33.41（+0.48%）<b>未破前收 33.25</b> → 有效；19 次开板、14:56 回封，收 36.58 <b class="up">+10.02%</b>，开买 <b class="up">+8.22%</b>。<b>今日唯一有效单</b></td></tr>
+<tr><td>华光环能<br><span class="pill">600475</span></td><td><span class="pill b">B</span></td><td>≤12.12（+5%）且不跌破 11.54 → 买；跌破 11.54 撤单</td><td><span class="pill ok">对</span></td><td>开 11.87（+2.86%）触发，低 11.34 <b>跌破前收 11.54</b> → 撤单；收 11.41 <b class="down">−1.13%</b>，开买 −3.88%</td></tr>
+<tr><td>东瑞股份<br><span class="pill">001201</span></td><td><span class="pill b">B</span></td><td>≤23.39（+5%）且不跌破 22.28 → 买；跌破 22.28 撤单</td><td><span class="pill ok">对</span></td><td>开 22.90（+2.78%）触发，低 20.05 <b>跌破前收 22.28 并跌停</b> → 撤单；收 20.05 <b class="down">−10.01%</b></td></tr>
+<tr><td>回避栏 20 只</td><td><span class="pill">回避</span></td><td>不买（买不到 / 封单薄 / 被公告否认 / 老算力）</td><td><span class="pill ok">19/20 对</span></td><td>按「开盘价买入」口径，20 只里只有 <b>中旗新材</b> 1 只赚钱（开 −1.00% → 收 <b class="up">+10.00%</b>，开买 +11.11%）；大连热电、中恒电气一字开买 0（买不到）；二六三开买 −3.45%；其余 16 只开买全部 ≤0。真错只有中旗新材 1 只</td></tr>
+</table></div>
+<div class="verdict">
+<b>「不破前收」这条 12/14 才立的规则，今天第一次实战验收：3/3 生效。</b>劲旅环境、华光环能、东瑞股份都是「开盘触发、盘中跌破前收」—— 撤单规则把三只全拦下（其中两只收盘跌停）；华电辽能被上限 10.84 挡掉（收 −0.69%）；5 只池只剩华新精科 1 只有效，开买 +8.22%。<br>
+这条规则的价值不是提高胜率，是把「5 只候选」筛成「1 只有效」—— <b>在退潮日，少做就是赚</b>。
+</div>
+<div class="note">
+<b>三档判定：档 B（20%），三否决均未成立。</b>实际 9:25 高开占比 17.4%（&lt;35%）、缺口中位 −0.42%（差 0.08pct 未到 −0.5%）→ 按早报规则落 <b>档 B「平开震荡」20%</b>。否决① 开盘跌停 9 只（&lt;25，快照口径）；否决② 科创50 +0.80% 强于上证 −0.14%；否决③ 半导体 7 只涨停 —— 均未触发。<br>
+档位给了 20%，规则只让成交 1 只 5% —— 实际敞口 5%。<b>档位是上限，规则才是刹车</b>；今天刹车踩对了。另：华新精科按纪律「买了 14:30 前走」，14:30 前具体成交价未取分钟数据（未覆盖），收盘 14:56 回封 36.58。
+</div>
+</section>
+
+<section class="sec">
+<h2><span class="n">03</span>全市场：低开 71.8%、中位 −0.37%，成交缩 1385 亿；上证 −0.14%，科创50 +0.80%</h2>
+<p class="h2sub">指数红绿互现，个股在跌 —— 这是 12/11「权重杀、个股修复」的反面。</p>
+<div class="tw"><table>
+<tr><th>指标</th><th class="num">今日</th><th class="num">12/14</th><th>读法</th></tr>
+<tr><td>上涨 / 下跌 / 平盘</td><td class="num"><b>2146</b> / <b>3261</b> / 171</td><td class="num">3741 / 1674 / 162</td><td>上涨家数占 38.5%，昨天是 67.1% —— 一天翻面</td></tr>
+<tr><td>涨跌幅中位数</td><td class="num"><b class="down">−0.37%</b></td><td class="num">+0.67%</td><td>指数被科技权重拉红，个股中位是负的</td></tr>
+<tr><td>涨跌幅均值</td><td class="num"><b class="down">−0.32%</b></td><td class="num">+0.75%</td><td>均值与中位差 0.05pct，无极端偏斜</td></tr>
+<tr><td>涨超 5% / 跌超 5%</td><td class="num"><b>161</b>（2.9%）/ <b>184</b>（3.3%）</td><td class="num">227（4.1%）/ 82（1.5%）</td><td>跌超 5% 的家数首次反超涨超 5%</td></tr>
+<tr><td>涨超 9% / 跌超 9%</td><td class="num"><b>60</b> / <b>69</b></td><td class="num">77 / 24</td><td>跌超 9% 从 24 只跳到 69 只（近 3 倍）</td></tr>
+<tr><td>高开 / 低开 / 平开</td><td class="num">971（17.4%）/ 4004（71.8%）/ 603</td><td class="num">3959（71.0%）/ 993（17.8%）/ 625</td><td>中位缺口 <b>−0.42%</b> —— 普遍低开，但低开不深</td></tr>
+<tr><td>开盘买入到收盘</td><td class="num"><b>0.00%</b>（胜率 48.2%）</td><td class="num">+0.14%（胜率 52.0%）</td><td>开盘买进去拿到收盘，中位打平、胜率不到一半</td></tr>
+<tr><td>成交额</td><td class="num">1.3605 万亿</td><td class="num">1.4990 万亿</td><td><b>缩 1385 亿（−9.2%）</b>，跌是缩量的</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th>指数</th><th class="num">收盘</th><th class="num">涨跌</th><th class="num">开盘缺口</th><th class="num">收盘位于区间</th><th class="num">上影线</th></tr>
+<tr><td>上证指数</td><td class="num">3627.56</td><td class="num"><b class="down">−0.14%</b></td><td class="num">−0.47%</td><td class="num">45%</td><td class="num">0.41%</td></tr>
+<tr><td>深证成指</td><td class="num">10771.87</td><td class="num"><b class="up">+0.21%</b></td><td class="num">−0.54%</td><td class="num">75%</td><td class="num">0.42%</td></tr>
+<tr><td>创业板指</td><td class="num">2329.16</td><td class="num"><b class="up">+0.28%</b></td><td class="num">−0.64%</td><td class="num">80%</td><td class="num">0.44%</td></tr>
+<tr><td>科创50</td><td class="num">1343.80</td><td class="num"><b class="up">+0.80%</b></td><td class="num">−1.20%</td><td class="num">70%</td><td class="num">0.86%</td></tr>
+<tr><td>上证50</td><td class="num">2777.92</td><td class="num"><b class="down">−0.63%</b></td><td class="num">−0.62%</td><td class="num">2%</td><td class="num">0.55%</td></tr>
+<tr><td>沪深300</td><td class="num">3991.33</td><td class="num"><b class="down">−0.17%</b></td><td class="num">−0.55%</td><td class="num">57%</td><td class="num">0.28%</td></tr>
+<tr><td>中证500</td><td class="num">6556.75</td><td class="num"><b class="up">+0.53%</b></td><td class="num">−0.50%</td><td class="num">65%</td><td class="num">0.68%</td></tr>
+<tr><td>中证1000</td><td class="num">6195.61</td><td class="num"><b class="up">+0.35%</b></td><td class="num">−0.52%</td><td class="num">72%</td><td class="num">0.71%</td></tr>
+<tr><td>北证50</td><td class="num">824.54</td><td class="num"><b class="up">+0.48%</b></td><td class="num">−0.35%</td><td class="num">81%</td><td class="num">0.44%</td></tr>
+<tr><td>深证100</td><td class="num">4528.25</td><td class="num"><b class="up">+0.32%</b></td><td class="num">−0.51%</td><td class="num">73%</td><td class="num">0.41%</td></tr>
+</table></div>
+<p class="h2sub" style="margin-top:10px">口径：收盘位于区间 =（收盘−最低）÷（最高−最低）；上影线 =（最高−收盘）÷昨收。指数快照的 turnover 对「上证/深成」返回两市各自总成交额，不可横向相加。</p>
+<div class="verdict">
+<b>九大指数全部低开（−0.35% ~ −1.20%），但收盘分化。</b>科创50 从最低 −1.22% 拉到 +0.80%，深成、创业板、中证1000、北证50 收红；上证50 −0.63% 且收在区间 2%（开盘 2778.35 几乎就是全天最高）—— <b>权重被砸，科技成长被买</b>。<br>
+但全市场中位 −0.37%、下跌 3261 家、跌停 42 只 —— 指数与中位背离 1.17pct。<b>指数红是「科创权重修复」，不是「情绪修复」</b>；12/11 是权重杀、个股修复，今天正好反过来：科技权重修复、个股普跌。
+</div>
+<p>另一个细节：<b>低开不深</b>。低开 71.8%，但中位缺口只有 −0.42%，低开 −2~0 档占了 3863 只（69.3%）。这不是恐慌性低开，是「普遍低开一点、然后各走各的」—— 指数在开盘价附近就是全天最低（上证、深成、创业板、科创50 的最低点都在开盘 15 分钟内），午后反而没有二次杀跌。</p>
+</section>
+
+<section class="sec">
+<h2><span class="n">04</span>缺口分档：唯一开买为正的是 −2~0 档（+0.27%），高开 &gt;2% 三档全负</h2>
+<p class="h2sub">5578 只全样本。收盘涨幅＝持有者收益，开盘买入收益＝可执行收益，两列必须分开看。</p>
+<div class="chartbox"><div id="c1" class="chart"></div></div>
+<p class="cap">图 1：缺口分档的收盘中位（红绿柱）与开盘买入中位（橙灰柱）、开买胜率（紫线）</p>
+<div class="tw"><table>
+<tr><th>缺口档</th><th class="num">N</th><th class="num">收盘中位</th><th class="num">收盘胜率</th><th class="num">开买中位</th><th class="num">开买胜率</th></tr>
+<tr><td>&lt; −7%</td><td class="num">11</td><td class="num"><b class="down">−10.16%</b></td><td class="num">9.1%</td><td class="num">0.00%</td><td class="num">9.1%</td></tr>
+<tr><td>−7% ~ −4%</td><td class="num">19</td><td class="num"><b class="down">−9.94%</b></td><td class="num">5.3%</td><td class="num"><b class="down">−4.19%</b></td><td class="num">21.1%</td></tr>
+<tr><td>−4% ~ −2%</td><td class="num">111</td><td class="num"><b class="down">−2.65%</b></td><td class="num">31.5%</td><td class="num"><b class="up">+0.23%</b></td><td class="num">51.4%</td></tr>
+<tr><td>−2% ~ 0</td><td class="num">3863</td><td class="num"><b class="down">−0.33%</b></td><td class="num">39.3%</td><td class="num"><b class="up">+0.27%</b></td><td class="num">55.6%</td></tr>
+<tr><td>0 ~ +2%</td><td class="num">1495</td><td class="num"><b class="down">−0.41%</b></td><td class="num">36.5%</td><td class="num"><b class="down">−0.70%</b></td><td class="num">30.5%</td></tr>
+<tr><td>+2% ~ +4%</td><td class="num">50</td><td class="num"><b class="up">+0.09%</b></td><td class="num">52.0%</td><td class="num"><b class="down">−2.17%</b></td><td class="num">36.0%</td></tr>
+<tr><td>+4% ~ +7%</td><td class="num">17</td><td class="num"><b class="up">+1.31%</b></td><td class="num">70.6%</td><td class="num"><b class="down">−3.31%</b></td><td class="num">29.4%</td></tr>
+<tr><td>+7% ~ +9%</td><td class="num">3</td><td class="num"><b class="down">−0.18%</b></td><td class="num">33.3%</td><td class="num"><b class="down">−7.24%</b></td><td class="num">33.3%</td></tr>
+<tr><td>&gt; +9%</td><td class="num">9</td><td class="num"><b class="up">+5.23%</b></td><td class="num">88.9%</td><td class="num"><b class="down">−4.40%</b></td><td class="num">0.0%</td></tr>
+</table></div>
+<div class="verdict">
+<b>「高开追买是送钱」连续第二天被钉死。</b>高开 0~2% 档开买 −0.70%、胜率 30.5%；+2~4% 档 −2.17%、36.0%；+4~7% 档 −3.31%、29.4%；+7~9% 档 −7.24%；&gt;+9% 档 −4.40%、<b>胜率 0%</b>（9 只全部高开低走）。<br>
+今天唯一开买为正的档是 <b>−2~0（+0.27%、胜率 55.6%，3863 只）</b>；−4~−2 档开买 +0.23%、胜率 51.4%（111 只）。低开太深的票（−7~−4 档开买 −4.19%）没有修复 —— <b>只有「浅低开」有承接</b>。
+</div>
+<p>注意 &gt;+9% 那 9 只：收盘中位 +5.23%、收盘胜率 88.9%，但开盘买入中位 −4.40%、胜率 0% —— 这些是「昨天封死、今天大幅高开然后被砸」的票。<b>看「收盘涨了 5%」和「我能赚到」是两件事</b>，今天这个差距在最高开档被拉到最大。</p>
+</section>
+
+<section class="sec">
+<h2><span class="n">05</span>昨涨停股：剔封板 45 只中位 −1.02%、开买 −3.45%、胜率 20%；2 板层 −5.84%</h2>
+<p class="h2sub">12/14 的 51 只涨停股，今天全部匹配到。</p>
+<div class="tw"><table>
+<tr><th>口径</th><th class="num">N</th><th class="num">收盘中位</th><th class="num">收盘胜率</th><th class="num">开买中位</th><th class="num">开买胜率</th><th>对照</th></tr>
+<tr><td>全部</td><td class="num">51</td><td class="num"><b class="down">−0.69%</b></td><td class="num">39.2%</td><td class="num"><b class="down">−2.75%</b></td><td class="num">23.5%</td><td>含 6 只今天又封板的</td></tr>
+<tr><td><b>剔今日封板</b></td><td class="num">45</td><td class="num"><b class="down">−1.02%</b></td><td class="num">31.1%</td><td class="num"><b class="down">−3.45%</b></td><td class="num">20.0%</td><td><b>全市场中位 −0.37% → 跑输 0.65pct</b></td></tr>
+<tr><td>再剔华新精科（回封）</td><td class="num">44</td><td class="num"><b class="down">−1.07%</b></td><td class="num">—</td><td class="num"><b class="down">−3.66%</b></td><td class="num">18.2%</td><td>去掉唯一回封股后更差</td></tr>
+</table></div>
+<div class="chartbox"><div id="c2" class="chart"></div></div>
+<p class="cap">图 2：12/14 涨停股按板数分层的今日收盘中位（柱）与开买中位（橙柱），按全部口径</p>
+<div class="tw"><table>
+<tr><th>板数</th><th class="num">N</th><th class="num">收盘中位（全部）</th><th class="num">收盘胜率</th><th class="num">开买中位</th><th>剔今日封板后</th></tr>
+<tr><td>首板</td><td class="num">35</td><td class="num"><b class="down">−0.23%</b></td><td class="num">42.9%</td><td class="num"><b class="down">−1.93%</b></td><td>30 只：中位 −0.90%、胜率 33.3%、开买 −2.87%</td></tr>
+<tr><td>2 板</td><td class="num">11</td><td class="num"><b class="down">−4.68%</b></td><td class="num">27.3%</td><td class="num"><b class="down">−6.11%</b></td><td>10 只：中位 <b>−5.84%</b>、胜率 20.0%、开买 <b>−6.55%</b>、胜率 10%</td></tr>
+<tr><td>3 板</td><td class="num">3</td><td class="num"><b class="down">−0.59%</b></td><td class="num">33.3%</td><td class="num"><b class="down">−7.02%</b></td><td>3 只：开买 −7.02%、胜率 <b>0%</b>（一鸣食品跌停、望变电气 −0.59%、浙大网新 +2.24% 均为高开低走）</td></tr>
+<tr><td>4 板（华新精科）</td><td class="num">1</td><td class="num"><b class="up">+10.02%</b></td><td class="num">100%</td><td class="num"><b class="up">+8.22%</b></td><td>19 次开板、14:56 回封；池口径归炸板</td></tr>
+<tr><td>6 板（西安饮食）</td><td class="num">1</td><td class="num"><b class="down">−0.80%</b></td><td class="num">0%</td><td class="num"><b class="down">−5.94%</b></td><td>断板；开买 −5.94%</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th>晋级路径</th><th class="num">昨日基数</th><th class="num">今日晋级</th><th class="num">晋级率</th><th>读法</th></tr>
+<tr><td>一进二</td><td class="num">35</td><td class="num">5</td><td class="num"><b>14.3%</b></td><td>利仁科技、中旗新材、中恒电气、海马汽车、首开股份；连续第五天低于 25%</td></tr>
+<tr><td>二进三</td><td class="num">11</td><td class="num">1</td><td class="num"><b>9.1%</b></td><td>仅大连热电（一字）；2 板层 11 只里 2 只跌停（劲旅环境、云鼎科技）</td></tr>
+<tr><td>三进四</td><td class="num">3</td><td class="num">0</td><td class="num"><b>0.0%</b></td><td>一鸣食品跌停、望变电气/浙大网新炸板</td></tr>
+<tr><td>四进五</td><td class="num">1</td><td class="num">0</td><td class="num"><b>0.0%</b></td><td>华新精科收盘回封 36.58，但同花顺归入炸板池（19 次开板）</td></tr>
+<tr><td>六进七</td><td class="num">1</td><td class="num">0</td><td class="num"><b>0.0%</b></td><td>西安饮食断板，收 −0.80%</td></tr>
+<tr><td>合计</td><td class="num">51</td><td class="num">6</td><td class="num"><b>11.8%</b></td><td>晋级 6 / 炸板 9 / 跌停 4 / 断板 32</td></tr>
+</table></div>
+<div class="warn">
+<b>12/14 涨停 51 只今日结局：晋级 6、炸板 9、跌停 4、断板 32。</b>炸板 9 只里 8 只真炸（宝明科技、杭州热电、望变电气、华电辽能、浙大网新、福瑞达、二六三、卧龙新能）+ 华新精科回封；跌停 4 只是 <b>一鸣食品、东瑞股份、劲旅环境、云鼎科技</b> —— 全是昨天的 2~3 板。<br>
+再看两组对照：12/14 炸板 41 只今日中位 <b>−1.39%</b>、胜率 34.1%，1 只涨停（浙江荣泰）、5 只跌停（西昌电力、梦网科技、华东重机、竞业达、信雅达）；12/14 跌停 13 只有效样本今日中位 <b>−9.98%</b>、胜率 7.7%（仅天普股份 +5.87%），<b>9 只连跌停</b>。<b>昨天的三种身份（涨停/炸板/跌停），今天全部亏钱 —— 这不是选股问题，是仓位问题。</b>
+</div>
+</section>
+
+<section class="sec">
+<h2><span class="n">06</span>涨停池结构：41 只涨停、35 只首板、机器人 14 只；封单 27 亿只有昨天的 56%</h2>
+<p class="h2sub">涨停数掉到 12/14 的 80%，封单只剩 56% —— 薄封板 + 退潮日。</p>
+<div class="chartbox"><div id="c3" class="chart"></div></div>
+<p class="cap">图 3：41 只涨停股的题材分布（按涨停原因关键词归类，一只票只归一类）</p>
+<div class="tw"><table>
+<tr><th>结构指标</th><th class="num">今日</th><th>读法</th></tr>
+<tr><td>涨停总数</td><td class="num"><b>41</b></td><td>12/14 的 51 只 → 少 10 只；非 ST 40 只</td></tr>
+<tr><td>分层</td><td class="num">首板 35 / 2 板 5 / 3 板 1</td><td>最高 3 板（大连热电 09:25 一字）；高度三天从 6→4→3</td></tr>
+<tr><td>20cm 涨停</td><td class="num">3 只</td><td>尚水智能、华昌达、华阳智能（均为首板）</td></tr>
+<tr><td>上午封板</td><td class="num">34（82.9%）</td><td>10:00 前 20 只；13:00 后 7 只</td></tr>
+<tr><td>开板次数</td><td class="num">未开板 20 / 开 1 次 12 / 开 2 次 5 / 开 3 次+ 4</td><td>开 11 次的新筑股份、开 4 次的电子城与先导基电</td></tr>
+<tr><td>涨停股成交额</td><td class="num">中位 4.5 亿 / 合计 278 亿</td><td>占全市场 2.0%</td></tr>
+<tr><td><b>涨停股封单</b></td><td class="num"><b>合计 27.03 亿 / 中位 0.56 亿</b></td><td><b>12/14 是 48.11 亿 → 只剩 56%</b>；平均 0.66 亿，最大赛力斯 2.30 亿</td></tr>
+<tr><td>首板来源</td><td class="num">全新 34 / 昨炸板 1 / 昨涨停 0 / 昨跌停 0</td><td><b>断档第五天</b>（浙江荣泰是唯一「昨炸板→今涨停」）</td></tr>
+<tr><td>跌停 / 炸板</td><td class="num">跌停 42（ST 11 / 非 ST 31）/ 炸板 28</td><td>炸板率 40.6%；跌停多于涨停</td></tr>
+</table></div>
+<div class="verdict">
+<b>封单是今天最该警惕的数字。</b>41 只涨停合计封单 27.03 亿、中位 0.56 亿，只有 12/14（48.11 亿）的 56%；涨停股成交 278 亿、占全市场 2.0%。<b>涨停数少了 20%，封单少了 44%</b> —— 封板质量比数量掉得更快。<br>
+含义很直接：明天只要有一点抛压，这批薄封板就会被打开。<b>退潮日的次日高开，最容易变成「开盘 15 分钟集体炸板」</b>；所以明天的买点必须等「低开或回踩 + 站上分时均价」，不在开盘价上接。
+</div>
+<h3>高度层全表（2 板及以上）</h3>
+<div class="tw"><table class="wide">
+<tr><th>标的</th><th>板</th><th>首封</th><th class="num">封单</th><th class="num">成交</th><th class="num">锁筹比</th><th>开板</th><th>题材</th></tr>
+<tr><td>大连热电</td><td>3 板</td><td>09:25</td><td class="num">1.08 亿</td><td class="num">0.8 亿</td><td class="num"><b>1.30</b></td><td>—</td><td>热电联产 + 大连国资 + 董事变动（一字）</td></tr>
+<tr><td>中恒电气</td><td>2 板</td><td>11:19</td><td class="num">1.51 亿</td><td class="num">20.3 亿</td><td class="num">0.07</td><td>—</td><td>深证成指调入 + 数据中心电源 + 800V 直流</td></tr>
+<tr><td>首开股份</td><td>2 板</td><td>09:30</td><td class="num">0.97 亿</td><td class="num">1.9 亿</td><td class="num">0.50</td><td>—</td><td>公司债融资 + 房地产开发 + 间接持股宇树 + 北京国资</td></tr>
+<tr><td>海马汽车</td><td>2 板</td><td>09:30</td><td class="num">0.60 亿</td><td class="num">5.7 亿</td><td class="num">0.10</td><td>1 次</td><td>汽车整车 + 氢能汽车 + 海南自贸港</td></tr>
+<tr><td>利仁科技</td><td>2 板</td><td>09:30</td><td class="num">0.46 亿</td><td class="num">0.3 亿</td><td class="num"><b>1.82</b></td><td>—</td><td>控股股东股份转让 + 厨房小家电 + 三季报增长</td></tr>
+<tr><td>中旗新材</td><td>2 板</td><td>10:12</td><td class="num">0.25 亿</td><td class="num">5.7 亿</td><td class="num">0.04</td><td>3 次</td><td>半导体材料 + 高纯石英砂 + 先进封装</td></tr>
+</table></div>
+<p class="h2sub" style="margin-top:10px">锁筹比 = 收盘封单 ÷ 全天成交额。&gt;1.5 = 缩量锁筹（买不到）；&lt;0.05 = 大成交额弱封板。开板次数为「—」表示未开板（接口返回 null，非 0 次）。</p>
+<h3>首板封板质量前 12（按锁筹比排序）</h3>
+<div class="tw"><table class="wide">
+<tr><th>标的</th><th>首封</th><th class="num">封单</th><th class="num">成交</th><th class="num">锁筹比</th><th>开板</th><th>题材</th></tr>
+<tr><td>镇海股份</td><td>09:50</td><td class="num">0.76 亿</td><td class="num">1.2 亿</td><td class="num"><b>0.61</b></td><td>—</td><td>石化工程 + 化工新材料 + 天然气 + 董事会改组（留存 51%）</td></tr>
+<tr><td>汉马科技</td><td>09:31</td><td class="num">0.61 亿</td><td class="num">1.1 亿</td><td class="num"><b>0.54</b></td><td>1 次</td><td>新能源重卡 + 甲醇电动 + 汽车整车</td></tr>
+<tr><td>广宇集团</td><td>13:00</td><td class="num">0.29 亿</td><td class="num">0.7 亿</td><td class="num">0.44</td><td>—</td><td>银发康养 + 外骨骼机器人 + 股份回购</td></tr>
+<tr><td>电科芯片</td><td>09:31</td><td class="num">1.01 亿</td><td class="num">3.4 亿</td><td class="num"><b>0.30</b></td><td>—</td><td>卫星通信 + 北斗导航 + 硅基模拟芯片</td></tr>
+<tr><td>兴业科技</td><td>09:57</td><td class="num">0.65 亿</td><td class="num">2.2 亿</td><td class="num">0.30</td><td>—</td><td>处罚落地 + 磷化铟 + 半导体材料 + 汽车内饰皮革</td></tr>
+<tr><td>德昌股份</td><td>13:12</td><td class="num">0.34 亿</td><td class="num">1.2 亿</td><td class="num">0.29</td><td>—</td><td>人形机器人 + 汽车电机 + 机器人概念</td></tr>
+<tr><td>贵州燃气</td><td>09:58</td><td class="num">0.59 亿</td><td class="num">2.5 亿</td><td class="num">0.23</td><td>—</td><td>城市燃气 + 页岩气并购 + 高纯氦气 + 贵州国资</td></tr>
+<tr><td>铁流股份</td><td>10:47</td><td class="num">0.50 亿</td><td class="num">2.5 亿</td><td class="num">0.20</td><td>1 次</td><td>机器人零部件 + 电机轴 + 三季报净利增长（留存 56%）</td></tr>
+<tr><td>中重科技</td><td>10:34</td><td class="num">0.35 亿</td><td class="num">1.9 亿</td><td class="num">0.18</td><td>2 次</td><td>人形机器人 + 冶金装备 + 海外拓展</td></tr>
+<tr><td>兆威机电</td><td>09:44</td><td class="num">1.32 亿</td><td class="num">8.8 亿</td><td class="num">0.15</td><td>—</td><td>灵巧手 + 人形机器人 + 微型传动（龙虎榜净买 +1.64 亿、占 18.7%）</td></tr>
+<tr><td>巨轮智能</td><td>09:45</td><td class="num">1.41 亿</td><td class="num">11.0 亿</td><td class="num">0.13</td><td>1 次</td><td>人形机器人 + 减速器 + 轮胎装备（龙虎榜净买 +2.96 亿、占 27.0%）</td></tr>
+<tr><td>上海贝岭</td><td>10:09</td><td class="num">1.49 亿</td><td class="num">12.8 亿</td><td class="num">0.12</td><td>—</td><td>模拟芯片 + 光模块 AFE + 汽车电子</td></tr>
+</table></div>
+<p>机器人/零部件 14 只首板是今天最厚的一条线（巨轮智能、兆威机电、浙江荣泰、万向钱潮、福莱新材、铁流股份、华昌达、中重科技、德昌股份、华阳智能、广宇集团、快克智能、通达动力、华之杰）；半导体/芯片 7 只（先导基电、上海贝岭、电科芯片、兴业科技、诚邦股份、大港股份、中旗新材）；燃气/能源 4 只（镇海股份、贵州燃气、大有能源、德龙汇能）；固态电池 3 只（尚水智能、上海洗霸、紫竹高科）；汽车 3 只（赛力斯、汉马科技、海马汽车）；消费 3 只（利仁科技、南宁百货、春兰股份）。<b>但机器人线昨天也是 14 只，今天只剩华新精科一只回封 + 14 只全新首板 —— 这是换血，不是接力。</b></p>
+</section>
+
+<section class="sec">
+<h2><span class="n">07</span>跌停池解剖：42 只跌停，只有 13 只来自昨天的涨停/炸板</h2>
+<p class="h2sub">剩下的 33 只是「老主线的补跌」—— 这才是今天最该看清的事。</p>
+<div class="chartbox"><div id="c4" class="chart"></div></div>
+<p class="cap">图 4：42 只跌停股的来源构成（按 12/14 的身份划分）</p>
+<div class="tw"><table>
+<tr><th>结构指标</th><th class="num">今日</th><th>读法</th></tr>
+<tr><td>跌停总数</td><td class="num"><b>42</b></td><td>12/14 是 15 只 → 翻 2.8 倍；12/4 以来最多</td></tr>
+<tr><td>ST / 非 ST</td><td class="num">11 / <b>31</b></td><td>12/14 是 9 / 6 —— <b>非 ST 从 6 只跳到 31 只</b></td></tr>
+<tr><td>首封时间</td><td class="num">早盘 34（81.0%）/ 午后 8</td><td>09:25 一字跌停 7 只；抛压集中在早盘释放</td></tr>
+<tr><td>来源：昨涨停</td><td class="num">4</td><td>劲旅环境、东瑞股份、云鼎科技、一鸣食品（全是 12/14 的 2~3 板）</td></tr>
+<tr><td>来源：昨炸板</td><td class="num">5</td><td>西昌电力、竞业达、信雅达、华东重机、梦网科技</td></tr>
+<tr><td>来源：昨跌停连坐</td><td class="num">9</td><td>格尔软件、*ST宝馨、ST国晟、金科股份、*ST启环、*ST发展、*ST华西、华升股份、*ST亿晶</td></tr>
+<tr><td>来源：其他</td><td class="num"><b>24</b></td><td>前期高位/老主线：常山北明、大唐电信、东信和平、证通电子、会稽山、长虹美菱、桂林旅游、红太阳、荣联科技、真视通、百洋股份、海洋王、吉大正元、恒宝股份、楚天龙、冰山冷热 等</td></tr>
+</table></div>
+<div class="verdict">
+<b>42 只跌停里，只有 13 只来自昨天的涨停/炸板；9 只是连跌停；剩下 24 只是老主线的补跌。</b>算力/DeepSeek（常山北明、大唐电信、荣联科技、真视通、证通电子）、量子/密码（东信和平、吉大正元、格尔软件）、消费（会稽山、长虹美菱、桂林旅游、红太阳、百洋股份、一鸣食品）、电力（西昌电力）—— <b>这不是「昨天的票今天被砸」，是「老主线的清算在扩散」</b>。<br>
+首封时间 81% 在早盘（34/42），午后只剩 8 只新封 —— 抛压在开盘一小时集中释放，不是午后跳水式崩塌。这一点对明天偏中性（不是午后弱势确认）；但 42 只 &gt; 30 仍然是<b>弱势确认</b>，不能当成「跌完了」。
+</div>
+<div class="note">
+<b>为什么非 ST 跌停从 6 只跳到 31 只才是关键：</b>12/14 的 15 只跌停里有 9 只是 ST（面值退市博弈），非 ST 只有 6 只；今天 42 只里 ST 只占 11 只，非 ST 31 只 —— <b>亏钱效应从「边缘票」扩散到了正常票</b>。这比跌停总数本身更能说明情绪状态。
+</div>
+</section>
+
+<section class="sec">
+<h2><span class="n">08</span>外盘与主线：费半 −3.07% 收最低，科创50 却 +0.80% —— 国产替代链修复，光模块分化</h2>
+<p class="h2sub">同一条外盘信息，两条产业链走出相反方向。判据还是「客户是谁」。</p>
+<div class="tw"><table>
+<tr><th>市场</th><th class="num">收盘</th><th class="num">涨跌</th><th>备注</th></tr>
+<tr><td>道琼斯（美东 12/14）</td><td class="num">48499.55</td><td class="num"><b class="down">−1.01%</b></td><td>—</td></tr>
+<tr><td>标普 500</td><td class="num">6984.58</td><td class="num"><b class="down">−1.15%</b></td><td>失守 7000</td></tr>
+<tr><td>纳斯达克</td><td class="num">23308.75</td><td class="num"><b class="down">−1.18%</b></td><td>—</td></tr>
+<tr><td>费城半导体 SOX</td><td class="num">8886.08</td><td class="num"><b class="down">−3.07%</b></td><td>开 9160.56、高 9385.28、低 8883.34，<b>收在最低</b></td></tr>
+</table></div>
+<p class="h2sub" style="margin-top:10px">外盘数据引自 12/15 早报（雅虎财经日线，已核对日期连续）；美东 12/15 收盘在本文时点（北京时间 17:30）尚未开盘。</p>
+<div class="verdict">
+<b>费半 −3.07% 收在最低，A 股半导体却修复。</b>今天涨的是「国产替代链」：半导体设备（北方华创 <b class="up">+7.87%</b> 炸板、成交 79.6 亿；中微公司 <b class="up">+3.79%</b>；精测电子 <b class="up">+15.18%</b>）、模拟芯片（上海贝岭、电科芯片涨停）、封测（大港股份涨停）—— 收入来自国内晶圆厂扩产，<b>不归英伟达管</b>。<br>
+光模块（海外订单链）分化：新易盛 <b class="up">+2.81%</b>（122.6 亿）、中际旭创 <b class="down">−0.11%</b>（113.8 亿）、光迅科技 <b class="up">+5.02%</b> 但炸板（76.1 亿、龙虎榜净卖 <b class="down">−7.03 亿</b>）、天孚通信 <b class="up">+1.90%</b> —— <b>修复不是反转</b>，北方华创、光迅科技都是「冲高炸板」。
+</div>
+<h3>老算力 / DeepSeek 链：连续第三天失血</h3>
+<div class="tw"><table>
+<tr><th>标的</th><th class="num">12/11 成交</th><th class="num">12/14</th><th class="num">12/15</th><th class="num">三日累计</th></tr>
+<tr><td>华胜天成</td><td class="num">132.2 亿（−8.95%）</td><td class="num">98.4 亿（−7.34%）</td><td class="num"><b>91.0 亿（−6.30%）</b></td><td class="num">321.6 亿</td></tr>
+<tr><td>拓维信息</td><td class="num">72.7 亿（−10.00%）</td><td class="num">68.1 亿（−3.51%）</td><td class="num"><b>55.1 亿（−6.44%）</b></td><td class="num">195.9 亿</td></tr>
+<tr><td>四川长虹</td><td class="num">52.5 亿（−9.94%）</td><td class="num">50.5 亿（−8.76%）</td><td class="num"><b>36.9 亿（−7.65%）</b></td><td class="num">139.9 亿</td></tr>
+<tr><td><b>三只合计</b></td><td class="num"><b>257.4 亿</b></td><td class="num"><b>217.0 亿</b></td><td class="num"><b>183.0 亿</b></td><td class="num"><b>657.4 亿</b></td></tr>
+</table></div>
+<p>不止这三只：常山北明今日<b class="down">−10.01% 跌停</b>（48.4 亿；昨天还是 +5.71%、103.8 亿），航锦科技 <b class="down">−9.25%</b>，云鼎科技跌停，九安医疗 <b class="down">−6.99%</b>，杭钢股份 <b class="down">−8.29%</b>，浙大网新 +2.24%（一字开板炸板）。龙虎榜净卖前五：光迅科技 −7.03 亿、神州信息 −3.44 亿、常山北明 −3.09 亿、荣联科技 −2.55 亿、冰山冷热 −2.34 亿。<b>「撤离」还没结束。</b></p>
+<h3>龙虎榜：钱去了机器人</h3>
+<p>净买前五：华胜天成 +6.07 亿（占成交 1.9%，收 −6.30% —— 大成交额里的抄底盘）、巨轮智能 <b>+2.96 亿（占 27.0%）</b>、二六三 +2.23 亿、万向钱潮 +2.05 亿（占 11.3%）、兆威机电 <b>+1.64 亿（占 18.7%）</b>；其后是大港股份 +1.49 亿（18.4%）、猎奇智能 +1.37 亿、精测电子 +1.23 亿、豪能股份 +1.07 亿、海马汽车 +1.04 亿（10.9%）、浙江荣泰 +1.04 亿。<b>净买占比最高的全是机器人零部件（巨轮智能 27.0%、兆威机电 18.7%、海马汽车 10.9%、万向钱潮 11.3%）—— 钱在往「机器人首板」去，不在老算力。</b></p>
+<div class="note">
+<b>今天 10:00 的宏观数据没有托住情绪。</b>统计局：11 月规上工业增加值 <b>+4.6%</b>、11 月社零 <b>+0.5%</b>（除汽车 +2.8%）、1—11 月固投 <b>−8.9%</b>（民间 −12.1%、制造业 −3.7%）。但数据里有一条和今天盘面同向：<b>计算机、通信和其他电子设备制造业投资 +10.3%</b> —— 国内晶圆厂/算力基建的资本开支还在，这正是半导体设备（北方华创、中微、精测电子）今天能在外盘利空下修复的基本面注脚。另有央行 12/15 开展 9000 亿公开市场操作（5000 亿 6 个月买断式逆回购 + 4000 亿 14 天逆回购）、证监会党委会再提「国家队」稳市 / 中央汇金类「平准基金」功能。
+</div>
+</section>
+
+<section class="sec">
+<h2><span class="n">09</span>今天要改的三条判据</h2>
+<p class="h2sub">每条都对应今天一次具体的对或错。</p>
+<h3>① 「不破前收」升级为硬规则 —— 今天 3/3 生效，5 只池 4 只被挡，唯一有效的赚 8.2%</h3>
+<p>12/14 才立的「挂 ≤上限 必须再挂 回落不得跌破前收」，今天第一次实战：劲旅环境（开 +0.19% 触发后跌破 16.21 → 撤单，收 −9.99%）、华光环能（开 +2.86% 触发后跌破 11.54 → 撤单，收 −1.13%）、东瑞股份（开 +2.78% 触发后跌破 22.28 → 撤单，收 −10.01%）。三只都是「开盘触发、盘中破位」，不设撤单就是三笔亏损。</p>
+<div class="note">
+<b>新规则（写死）：</b>凡挂「≤上限」，必须同时挂「<b>回落跌破前收即撤单</b>」，且<b>撤单后当天不得再挂</b>（避免二次进场接飞刀）。<br>
+今天再补一条边界：<b>开盘价触发不代表成交</b> —— 劲旅环境开 16.24 只比前收高 0.03 元，开盘买进去是 −10.16%；「站上分时均价满 5 分钟」这一关不能省，开盘 5 分钟内的价格不算数。
+</div>
+<h3>② 「低开 = 折价」加前置条件：前一日炸板率 &gt;40% 或 跌停 &gt;30 时，低开不叫折价</h3>
+<p>今天低开 71.8%、中位缺口 −0.42%，按 12/15 早报的档位表，差 0.08pct 落在 档 A 与 档 B 的夹缝里（档 A 要 ≤−0.5%），最后按 档 B 20% 执行 —— 结果 5 只池 4 只被规则挡住、只成交 1 只 5%。如果只按「低开幅度」判，−0.42% 和 −0.5% 没有本质区别；真正的区别在<b>昨天炸板率 44.6%</b>。</p>
+<div class="note">
+<b>新规则：</b>低开档（档 A）的启用前提加两条 —— <b>前一日炸板率 &lt;40% 且 前一日跌停 &lt;30</b>。任一不满足，低开只按 档 B 执行（20% 封顶），且只做「站上分时均价 5 分钟 + 不破前收」的票。<br>
+判据：<b>低开是否折价，先看昨天的炸板率与跌停家数，再看今天的低开幅度。</b>昨天炸板率 44.6%（>40%）+ 断档第四天 → 今天的低开是「弱势确认」，不是「折价」。
+</div>
+<h3>③ 指数红 ≠ 情绪修复：看中位与跌停家数，不看科创50</h3>
+<p>今天科创50 +0.80%、创业板 +0.28%、深成 +0.21%，但全市场中位 −0.37%、下跌 3261 家、跌停 42 只 —— 指数与中位背离 1.17pct。12/11 是「权重杀、个股修复」（指数全绿、中位正、52.4% 上涨），今天正好反过来：<b>科技权重修复、个股普跌</b>。</p>
+<div class="note">
+<b>新规则：</b>指数与全市场中位背离 &gt;0.5pct 时，<b>以中位与跌停家数为准</b>；指数红不加仓，指数绿也不恐慌 —— 只看「中位是否为正 + 跌停是否个位数 + 昨日涨停股剔封板是否跑赢中位」这三条。今天三条全不满足（中位负、跌停 42、剔封板跑输 0.65pct），所以指数再红也是退潮日。
+</div>
+</section>
+
+<section class="sec">
+<h2><span class="n">10</span>明天（12/16）怎么办：先定档，再挂单</h2>
+<p class="h2sub">结论落在「做哪只、挂什么价、止损多少、仓位多少」。</p>
+<h3>定档：三指标分居 ③/④ → 取 ③退潮（偏弱）</h3>
+<div class="tw"><table>
+<tr><th>指标</th><th class="num">今日</th><th>落在哪一档</th></tr>
+<tr><td>跌停家数</td><td class="num">42（非 ST 31）</td><td>④ 崩塌边界（&gt;30）—— 判读顺序第一位</td></tr>
+<tr><td>涨停家数</td><td class="num">41</td><td>② 分歧下沿 / ③ 退潮边界（40 附近）</td></tr>
+<tr><td>炸板率</td><td class="num">40.6%</td><td>③ 退潮（&gt;35%）</td></tr>
+<tr><td>一进二</td><td class="num">14.3%</td><td>④ 崩塌边界（&lt;15%）</td></tr>
+</table></div>
+<div class="verdict">
+<b>三指标分居 ③/④，取中间档：③ 退潮（偏弱）。</b>跌停 42 是第一位的弱势确认；但跌停 81% 在早盘封死、午后只有 8 只新封、科创50 午后修复 —— 抛压在早盘集中释放，不是午后崩塌。所以不是 ④ 全面崩塌，是 ③ 退潮 + 高低切换。<br>
+<b>打法：只做「低开折价 + 新主线低位首板」，不做接力、不碰 2 板以上、不碰老主线反抽；单票 ≤5%。</b>
+</div>
+<h3>9:25 三档（先看这个，再决定做不做）</h3>
+<div class="tw"><table>
+<tr><th>竞价形态</th><th>判定</th><th class="num">总仓位</th><th>做法</th></tr>
+<tr><td>高开占比 &lt;35% 且 中位缺口 ≤−0.5%</td><td><b>低开修复（最好）</b></td><td class="num">20%</td><td>A 池 3 只 + B 池 2 只；低开<b>不破前收</b>才买；若开盘跌停 &gt;25 只 → 直接降为 10%</td></tr>
+<tr><td>高开占比 35~55% 或 缺口中位 −0.5~0</td><td>平开分化</td><td class="num">15%</td><td>只做 A 池 3 只，每只都要过「站上分时均价满 5 分钟」</td></tr>
+<tr><td>高开占比 &gt;55% 或 缺口中位 &gt;0</td><td><b>退潮日抢跑（最差）</b></td><td class="num">10%</td><td>不追高，只做低开回踩；上限全部下移到前收上方 +2% 以内</td></tr>
+</table></div>
+<p class="h2sub" style="margin-top:10px">高开占比 ＝ 全市场开盘价高于昨收的股票数 ÷ 可交易股票数，9:25 用 <code>market auction-snapshot</code> 或全市场快照自算。</p>
+<div class="warn">
+<b>三个否决条件（任一成立，当天总仓位再砍一半）：</b><br>
+① 开盘跌停家数 <b>&gt;25 只</b>（12/15 开盘 9 只、收盘 42 只 —— 若明天开盘就 &gt;25，说明抛压没有释放完）；<br>
+② <b>机器人线（今日 14 只首板）10:00 前涨停 &lt;3 只</b>，且兆威机电/巨轮智能低开 &gt;3% —— 新主线熄火；<br>
+③ <b>科创50 低开 &gt;1% 且 10:00 仍跌 &gt;1%</b>（回吐今日 +0.80%，指数修复失败）。
+</div>
+<h3>A 池：三只（机器人 2 + 半导体 1）</h3>
+<div class="tw"><table class="wide">
+<tr><th>标的</th><th>板</th><th class="num">今收</th><th>今日形态</th><th class="num">买入上限</th><th class="num">止损</th><th class="num">仓位</th><th>触发条件</th></tr>
+<tr><td><b>兆威机电</b><br><span class="pill">003021</span></td><td>首板</td><td class="num">99.88</td><td>09:44 封，封单 1.32 亿，成交 8.8 亿，锁筹 0.15，<b>未开板</b>；龙虎榜净买 +1.64 亿、占 18.7%</td><td class="num">≤106.87</td><td class="num">94.89</td><td class="num">5%</td><td>机器人/灵巧手，机器人线 14 只首板最厚。低开不破 99.88，或 高开 ≤106.87 且站上分时均价满 5 分钟 → 买；<b>跌破 99.88 撤单</b></td></tr>
+<tr><td><b>巨轮智能</b><br><span class="pill">002031</span></td><td>首板</td><td class="num">5.10</td><td>09:45 封，封单 1.41 亿，成交 11.0 亿，锁筹 0.13，开板 1 次；龙虎榜净买 <b>+2.96 亿、占 27.0%</b></td><td class="num">≤5.46</td><td class="num">4.85</td><td class="num">5%</td><td>机器人/减速器；龙虎榜净买占比全场最高。低开不破 5.10，或 高开 ≤5.46 且站上分时均价满 5 分钟 → 买；跌破 5.10 撤单</td></tr>
+<tr><td><b>电科芯片</b><br><span class="pill">600877</span></td><td>首板</td><td class="num">11.32</td><td>09:31 封，封单 1.01 亿，成交 3.4 亿，锁筹 <b>0.30</b>，<b>未开板</b></td><td class="num">≤12.11</td><td class="num">10.75</td><td class="num">4%</td><td>卫星通信/北斗/硅基模拟芯片；半导体 7 只首板 + 科创50 +0.80%。低开不破 11.32，或 高开 ≤12.11 且站上分时均价满 5 分钟 → 买；跌破 11.32 撤单</td></tr>
+</table></div>
+<p class="h2sub" style="margin-top:10px">三只的共同点：锁筹 ≥0.13、未开板或仅 1 次开板、首封都在 09:50 前、所属线今日 ≥7 只首板（机器人 14 / 半导体 7）→ 按「主线 ≥3 只同线封板 + 该票是首板」规则，上限用 <b>+7%</b>，但必须配「跌破前收撤单」。</p>
+<h3>B 池：两只（半导体 1 + 燃气/能源 1，条件启用）</h3>
+<div class="tw"><table class="wide">
+<tr><th>标的</th><th>板</th><th class="num">今收</th><th>今日形态</th><th class="num">买入上限</th><th class="num">止损</th><th class="num">仓位</th><th>触发条件</th></tr>
+<tr><td><b>上海贝岭</b><br><span class="pill">600171</span></td><td>首板</td><td class="num">25.54</td><td>10:09 封，封单 <b>1.49 亿</b>（全场第 4），成交 12.8 亿，锁筹 0.12，未开板</td><td class="num">≤27.33</td><td class="num">24.26</td><td class="num">3%</td><td>模拟芯片 + 光模块 AFE + 汽车电子。成交 12.8 亿偏大 → <b>只在低开或平开时买</b>，高开 &gt;+3% 放弃；跌破 25.54 撤单</td></tr>
+<tr><td><b>镇海股份</b><br><span class="pill">603637</span></td><td>首板</td><td class="num">10.98</td><td>09:50 封，封单 0.76 亿，成交 <b>1.2 亿</b>，锁筹 <b>0.61</b>（全场第 3），留存 51%，未开板</td><td class="num">≤11.75</td><td class="num">10.43</td><td class="num">2%</td><td>石化工程/天然气/董事会改组；<b>封板质量全场最高</b>。成交仅 1.2 亿、流动性小 → 仓位上限 2%，低开不破 10.98 或 高开 ≤11.75 且站上分时均价 5 分钟 → 买；跌破 10.98 撤单</td></tr>
+</table></div>
+<h3>回避 / 降级（写清是「不买」还是「看空」）</h3>
+<div class="tw"><table class="wide">
+<tr><th>标的 / 类型</th><th>性质</th><th>理由</th></tr>
+<tr><td>大连热电（3 板，锁筹 1.30，成交 0.8 亿）、利仁科技（2 板，锁筹 1.82，成交 0.3 亿）</td><td><b>不买（买不到）</b></td><td>缩量一字/准一字，成交太小。不是不能涨，是成交不了；若明天开板，是兑现不是机会</td></tr>
+<tr><td>中恒电气（2 板，成交 20.3 亿、锁筹 0.07、11:19 才封）、中旗新材（2 板，锁筹 0.04、开板 3 次）、海马汽车（2 板，锁筹 0.10、开板 1 次）、首开股份（2 板，地产/宇树）</td><td><b>不买（2 板以上，退潮日不接力）</b></td><td>今日 2 板→3 板只有 9.1%；2 板层是今天亏钱最狠的一层（剔封板 −5.84%）。首开股份封板质量可以（锁筹 0.50），但地产/间接持股宇树不是主线，且退潮日不接 2 板</td></tr>
+<tr><td>赛力斯（成交 24.9 亿、锁筹 0.09、13:09 封）、先导基电（31.4 亿、0.05、开板 4 次、13:53 封）、福莱新材（23.7 亿、0.04、开板 2 次）、万向钱潮（18.3 亿、0.06）、浙江荣泰（13.8 亿、0.08）、快克智能（11.0 亿、0.03）、大港股份（8.1 亿、0.08）</td><td><b>不买（大成交薄封）</b></td><td>锁筹 &lt;0.10 且成交 &gt;8 亿 = 靠资金硬顶，次日高开低走概率最高。万向钱潮/浙江荣泰虽有龙虎榜净买，但封单只有成交的 6~8%</td></tr>
+<tr><td>新筑股份（开板 11 次）、电子城（开板 4 次、锁筹 0.01）、春兰股份（锁筹 0.02、留存 1%）、南宁百货（锁筹 0.02、留存 4%）、上海洗霸（0.06）、紫竹高科（0.08）、法尔胜（0.07）、通达动力/华之杰/中重科技（各开板 2 次）</td><td><b>不买（质量差）</b></td><td>开板多 + 封单薄 = 封板质量最差的一档；20cm 的尚水智能/华昌达/华阳智能同样不碰（退潮日 20cm 波动太大）</td></tr>
+<tr><td>老主线反抽：华胜天成、拓维信息、四川长虹、常山北明、航锦科技、云鼎科技、九安医疗、杭钢股份、浙大网新、光迅科技</td><td><b>不买，且不是看空</b></td><td>老算力三只三日失血 657 亿，今天常山北明跌停、航锦 −9.25%、云鼎跌停；光迅科技炸板 + 龙虎榜净卖 7.03 亿。反抽是减仓窗口，不是买点</td></tr>
+</table></div>
+<h3>仓位与清仓</h3>
+<p><b>总仓 默认 15%（档 B），档 A 20%，档 C 10%；单票 ≤5%。</b>今天退潮确认（跌停 42、非 ST 31、炸板率 40.6%、一进二 14.3%），但跌停 81% 早盘封、科创50 午后修复 —— 给 15% 的默认仓，不给空仓也不给重仓。</p>
+<ul>
+<li><b>加仓条件：</b>9:25 高开占比 &lt;35% 且 缺口中位 ≤−0.5% 且 开盘跌停 &lt;10 只 → 上限 20%；10:30 前机器人线 ≥3 只新封板 + 两市成交额 &gt;8000 亿 → 可到 25%，只加 A 池、不加新票。</li>
+<li><b>清仓条件：</b>10:00 全市场跌停回升到 30 只以上，或 涨停家数掉到 30 只以下 → 当天不再开新仓，已有持仓按分时均价破位走。</li>
+<li><b>挂单纪律：</b>低开不破前收 + 站上分时均价满 5 分钟才买；高开 ≤+7% 且站上均价 5 分钟才买；<b>跌破前收立即撤单，撤单后当天不再挂</b>。开盘 5 分钟内的价格不算数。</li>
+</ul>
+</section>
+
+<section class="sec">
+<h2><span class="n">11</span>数据来源与口径</h2>
+<p><b>主数据源：</b>同花顺官方 API（hithink-finance）—— 涨停池 / 跌停池 / 炸板池 / 连板天梯 / 龙虎榜 / 指数快照，date-ms = 1797264000000（2026-12-15 00:00 CST）。</p>
+<p><b>全市场宽度：</b><code>market snapshot</code> 分 12 页拉取 5587 只，剔除停牌/无价格后 <b>5578 只</b>，中位数、缺口、开买收益均自行计算，未使用接口汇总值。</p>
+<p><b>外盘与宏观：</b>外盘为美东 12/14 收盘（引自 12/15 早报，雅虎日线已核日期连续；美东 12/15 收盘在本文时点尚未开盘）。宏观数据为统计局 12/15 10:00 发布：11 月规上工业增加值 +4.6%、11 月社零 +0.5%、1—11 月固投 −8.9%。</p>
+<p><b>关键口径：</b></p>
+<ul>
+<li><b>「开买收益」＝ 收盘价 ÷ 开盘价 − 1</b>，代表开盘价买入的可执行收益；<b>「收盘涨幅」＝ 收盘价 ÷ 昨收 − 1</b>，代表持有者收益。两者可符号相反，本报告同时给。</li>
+<li><b>一进二 ＝ 昨日首板今日涨停数 ÷ 昨日首板数</b>（「连续涨停天数」口径，与东财「累计」口径可能差 1~2 只）。</li>
+<li><b>炸板率 ＝ 炸板数 ÷（涨停数 + 炸板数）</b>。今日 28 ÷（41+28）= 40.6%。</li>
+<li><b>★ 华新精科口径单列：</b>今日收盘 36.58 = 涨停价（+10.02%），但同花顺把它归入炸板池（开板 19 次、10:48 首封、14:56 最后回封）—— 本报告按池口径计入「炸板」，并在正文单独注明回封事实。若按收盘价口径：涨停 42 / 炸板 27 / 炸板率 39.1%。</li>
+<li><b>锁筹比 ＝ 收盘封单 ÷ 全天成交额</b>。封单留存率（收盘封单 ÷ 盘中最大封单）本报告<b>只作描述，不作决策依据</b> —— 12/7 已证伪其预测力。</li>
+<li><b>题材归类</b>按涨停原因关键词，一只票只归一类（机器人 &gt; 半导体 &gt; 燃气/能源 &gt; 固态电池 &gt; 汽车 &gt; 消费 &gt; 电力 &gt; 其他），因此「机器人 14 只」不含同时挂机器人标签的半导体票。</li>
+<li><b>开盘跌停 / 开盘涨停</b> 用全市场快照的 open_price 与 prev_price 自算（10%/20% 涨跌停价），非 9:25 集合竞价快照；开盘跌停 9 只、开盘涨停（一字）8 只。</li>
+<li><b>未覆盖项：</b>炸板股的逐股涨停原因（接口不返回）；龙虎榜营业部席位明细、北向资金、QMT 分钟/tick/L2；华新精科 14:30 前的卖出价（未取分钟数据）；9:25 集合竞价逐笔快照（auction-snapshot 仅当日且需逐股传参，本次用开盘价快照替代）。凡未覆盖项已在正文显式标注，不做估算填充。</li>
+</ul>
+<p class="foot">本报告全部数据可由上述接口复现。凡未覆盖项已在正文显式标注，不做估算填充。</p>
+</section>
+
+<section class="disc" style="margin-top:18px">
+<b style="color:#0F1319">免责声明</b><br>
+本文所载内容仅为基于公开市场数据的统计分析与研究记录，不构成任何投资建议、买卖要约或对任何证券的推荐。文中出现的个股名称、价格上限、止损位、仓位比例，均仅用于说明分析逻辑与统计方法，不代表推荐买入或卖出。<br>
+股市有风险，投资须谨慎。证券价格受宏观经济、政策、流动性、公司经营等多重因素影响，历史统计规律不保证在未来重现。读者应独立判断并自行承担投资决策的全部后果。作者不持有文中提及的任何标的，亦不承担因使用本文内容而产生的任何直接或间接损失。<br>
+文中数据来源为同花顺官方数据接口与公开行情，已尽力核对但不保证绝对准确；统计口径与计算方式已在正文标注，如与其它数据源存在差异，以各自口径为准。
+</section>
+
+<script>
+(function(){
+  var AX = {axisLine:{lineStyle:{color:'#E7EBF1'}},axisTick:{show:false},
+            axisLabel:{color:'#5F6875',fontSize:11},splitLine:{lineStyle:{color:'#f0f2f5'}}};
+
+  // c1 缺口分档
+  var C1 = echarts.init(document.getElementById('c1'));
+  C1.setOption({
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'},
+      valueFormatter:function(v){return (v>0?'+':'')+Number(v).toFixed(2)+'%';}},
+    legend:{data:['收盘中位','开买中位','开买胜率'],top:4,textStyle:{color:'#5F6875',fontSize:11}},
+    grid:{left:48,right:48,top:38,bottom:34},
+    xAxis:Object.assign({type:'category',
+      data:['<-7%','-7~-4','-4~-2','-2~0','0~2','2~4','4~7','7~9','>9%']},AX),
+    yAxis:[
+      Object.assign({type:'value',axisLabel:{color:'#5F6875',fontSize:11,formatter:'{value}%'}},AX),
+      Object.assign({type:'value',min:0,max:100,axisLabel:{color:'#7a4fd0',fontSize:11,formatter:'{value}%'},
+        splitLine:{show:false}},AX)
+    ],
+    series:[
+      {name:'收盘中位',type:'bar',barWidth:22,itemStyle:{color:'#d92b2b'},
+       data:[-10.16,-9.94,-2.65,-0.33,-0.41,0.09,1.31,-0.18,5.23].map(function(v){
+         return {value:v,itemStyle:{color:v>0?'#d92b2b':'#1a9c5b'}};}),
+       label:{show:true,position:'top',color:'#0F1319',fontSize:10,
+         formatter:function(p){return (p.value>0?'+':'')+p.value.toFixed(1);}}},
+      {name:'开买中位',type:'bar',barWidth:22,itemStyle:{color:'#c8841a'},
+       data:[0.00,-4.19,0.23,0.27,-0.70,-2.17,-3.31,-7.24,-4.40].map(function(v){
+         return {value:v,itemStyle:{color:v>0?'#c8841a':'#8b919a'}};}),
+       label:{show:true,position:'bottom',color:'#8b6410',fontSize:10,
+         formatter:function(p){return (p.value>0?'+':'')+p.value.toFixed(1);}}},
+      {name:'开买胜率',type:'line',yAxisIndex:1,symbolSize:7,
+       data:[9.1,21.1,51.4,55.6,30.5,36.0,29.4,33.3,0.0],
+       lineStyle:{color:'#7a4fd0',width:2},itemStyle:{color:'#7a4fd0'}}
+    ]
+  });
+
+  // c2 昨涨停股按板数
+  var C2 = echarts.init(document.getElementById('c2'));
+  C2.setOption({
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'},
+      valueFormatter:function(v){return (v>0?'+':'')+Number(v).toFixed(2)+'%';}},
+    legend:{data:['收盘中位','开买中位'],top:4,textStyle:{color:'#5F6875',fontSize:11}},
+    grid:{left:48,right:30,top:38,bottom:34},
+    xAxis:Object.assign({type:'category',data:['首板 (35)','2 板 (11)','3 板 (3)','4 板 (1)','6 板 (1)']},AX),
+    yAxis:Object.assign({type:'value',axisLabel:{color:'#5F6875',fontSize:11,formatter:'{value}%'}},AX),
+    series:[
+      {name:'收盘中位',type:'bar',barWidth:38,itemStyle:{color:'#d92b2b'},
+       data:[-0.23,-4.68,-0.59,10.02,-0.80].map(function(v){
+         return {value:v,itemStyle:{color:v>0?'#d92b2b':'#1a9c5b'}};}),
+       label:{show:true,position:'top',color:'#0F1319',fontSize:11,
+         formatter:function(p){return (p.value>0?'+':'')+p.value.toFixed(2)+'%';}}},
+      {name:'开买中位',type:'bar',barWidth:38,itemStyle:{color:'#c8841a'},
+       data:[-1.93,-6.11,-7.02,8.22,-5.94].map(function(v){
+         return {value:v,itemStyle:{color:v>0?'#c8841a':'#8b919a'}};}),
+       label:{show:true,position:'bottom',color:'#8b6410',fontSize:11,
+         formatter:function(p){return (p.value>0?'+':'')+p.value.toFixed(2)+'%';}}}
+    ]
+  });
+
+  // c3 题材分布
+  var C3 = echarts.init(document.getElementById('c3'));
+  C3.setOption({
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
+    grid:{left:150,right:44,top:16,bottom:26},
+    xAxis:Object.assign({type:'value',axisLabel:{color:'#5F6875',fontSize:11}},AX),
+    yAxis:Object.assign({type:'category',inverse:true,
+      data:['机器人/零部件','半导体/芯片','其他（电力/数据中心/通信/量子/地产/ST）','燃气/能源',
+            '固态电池','汽车/华为链','消费/零售'],
+      axisLabel:{color:'#5F6875',fontSize:11}},AX),
+    series:[{
+      type:'bar',barWidth:16,
+      data:[14,7,7,4,3,3,3].map(function(v,i){
+        var c = i===0?'#d92b2b':(i===1?'#c8841a':'#8b919a');
+        return {value:v,itemStyle:{color:c}};}),
+      label:{show:true,position:'right',color:'#0F1319',fontSize:11,
+        formatter:'{c} 只'}
+    }]
+  });
+
+  // c4 跌停来源
+  var C4 = echarts.init(document.getElementById('c4'));
+  C4.setOption({
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
+    grid:{left:150,right:44,top:16,bottom:26},
+    xAxis:Object.assign({type:'value',axisLabel:{color:'#5F6875',fontSize:11}},AX),
+    yAxis:Object.assign({type:'category',inverse:true,
+      data:['其他（老主线/前期高位）','昨跌停连坐','昨炸板','昨涨停'],
+      axisLabel:{color:'#5F6875',fontSize:11}},AX),
+    series:[{
+      type:'bar',barWidth:18,
+      data:[24,9,5,4].map(function(v,i){
+        var c = ['#8b919a','#c8841a','#7a4fd0','#2a5db0'][i];
+        return {value:v,itemStyle:{color:c}};}),
+      label:{show:true,position:'right',color:'#0F1319',fontSize:11,
+        formatter:'{c} 只'}
+    }]
+  });
+
+  window.addEventListener('resize',function(){C1.resize();C2.resize();C3.resize();C4.resize();});
+})();
+</script>
+
+</body>
+</html>
